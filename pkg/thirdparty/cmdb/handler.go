@@ -337,10 +337,9 @@ func (h *Handler) SearchBusiness(nCtx contextx.IContext, page types.Page) ([]*ty
 			Limit: page.Limit,
 			Sort:  page.Sort,
 		},
-		Fields: nil,
+		Fields:    nil,
+		Condition: allBusinessStatusCondition(),
 	}
-	// An empty $nin overrides CMDB's default archive filter and also matches records without a status.
-	req.Condition.BKDataStatus.NotIn = []string{}
 
 	resp, err := h.cli.searchBusiness(nCtx, req)
 	if err != nil {
@@ -358,6 +357,14 @@ func (h *Handler) SearchBusiness(nCtx contextx.IContext, page types.Page) ([]*ty
 	}
 
 	return bizs, nil
+}
+
+func allBusinessStatusCondition() *SearchBusinessCondition {
+	// An empty $nin overrides the default archive filter and includes records without a status.
+	cond := new(SearchBusinessCondition)
+	cond.BKDataStatus.NotIn = []string{}
+
+	return cond
 }
 
 // GetBizBriefCacheTopo gets the business brief cache topology.

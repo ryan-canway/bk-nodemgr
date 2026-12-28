@@ -299,11 +299,14 @@ type SearchBusinessReq struct {
 	// Fields ...
 	Fields []string `json:"fields"`
 
-	Condition struct {
-		BKDataStatus struct {
-			NotIn []string `json:"$nin"`
-		} `json:"bk_data_status"`
-	} `json:"condition,omitzero"`
+	Condition *SearchBusinessCondition `json:"condition,omitempty"`
+}
+
+// SearchBusinessCondition defines the filters for a CMDB business search.
+type SearchBusinessCondition struct {
+	BKDataStatus struct {
+		NotIn []string `json:"$nin"`
+	} `json:"bk_data_status"`
 }
 
 // SearchBusinessResp describe the response data of search_business.
